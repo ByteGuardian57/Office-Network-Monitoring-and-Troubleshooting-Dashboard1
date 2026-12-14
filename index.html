@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ByteGuardian | University Placement Project Report</title>
+<style>
+  :root {
+    --ink: #172033;
+    --muted: #5e6b80;
+    --navy: #101b32;
+    --blue: #2563eb;
+    --pale: #edf3ff;
+    --line: #d9e1ee;
+    --green: #16845b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #e9edf4;
+    color: var(--ink);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.58;
+  }
+  .document { width: min(900px, 100%); margin: 28px auto; }
+  .page {
+    background: #fff;
+    width: 100%;
+    min-height: 297mm;
+    padding: 22mm 22mm 20mm;
+    margin: 0 auto 24px;
+    position: relative;
+    box-shadow: 0 8px 28px rgba(20, 35, 60, .10);
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .eyebrow {
+    color: var(--blue); font-size: 11px; font-weight: 800;
+    letter-spacing: .16em; text-transform: uppercase;
+  }
+  h1 { color: var(--navy); font-size: 42px; line-height: 1.05; margin: 18px 0 10px; }
+  h2 { color: var(--navy); font-size: 23px; margin: 0 0 14px; }
+  h3 { color: #1e3a68; font-size: 15px; margin: 20px 0 7px; }
+  p { margin: 0 0 12px; }
+  ul { margin: 8px 0 16px; padding-left: 22px; }
+  li { margin: 0 0 7px; }
+  .subtitle { color: var(--muted); font-size: 19px; max-width: 620px; }
+  .rule { height: 5px; width: 74px; background: var(--blue); margin: 28px 0; border-radius: 9px; }
+  .cover { display: flex; flex-direction: column; justify-content: space-between; }
+  .cover-main { margin-top: 48mm; }
+  .cover-mark {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: white; background: var(--navy); padding: 12px 16px;
+    border-radius: 9px; font-weight: 800; letter-spacing: .08em;
+  }
+  .cover-mark span { color: #7fb0ff; font-size: 20px; }
+  .meta { border-top: 1px solid var(--line); margin-top: 38px; padding-top: 18px; }
+  .meta-row { display: grid; grid-template-columns: 170px 1fr; gap: 18px; padding: 8px 0; border-bottom: 1px solid #edf0f5; }
+  .meta-row strong { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .section-no { color: var(--blue); font-weight: 800; font-size: 12px; letter-spacing: .1em; margin-bottom: 5px; }
+  .callout { background: var(--pale); border-left: 4px solid var(--blue); padding: 13px 16px; margin: 16px 0; border-radius: 0 7px 7px 0; }
+  .tech-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+  .tech { border: 1px solid var(--line); padding: 12px; border-radius: 8px; }
+  .tech strong { display: block; color: var(--navy); margin-bottom: 3px; }
+  .endpoint { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 9px 0; }
+  .endpoint strong { color: var(--navy); }
+  code { font-family: Consolas, monospace; background: #f1f4f8; padding: 2px 5px; border-radius: 4px; font-size: .92em; }
+  .footer {
+    position: absolute; bottom: 10mm; left: 22mm; right: 22mm;
+    border-top: 1px solid var(--line); padding-top: 8px;
+    display: flex; justify-content: space-between; color: #7a8495; font-size: 10px;
+  }
+  .status { display: inline-block; color: var(--green); background: #e8f7f0; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .small { color: var(--muted); font-size: 12px; }
+  @media (max-width: 700px) {
+    .document { margin: 0; }
+    .page { min-height: auto; padding: 32px 24px 70px; margin-bottom: 12px; }
+    .cover-main { margin-top: 90px; }
+    .meta-row { grid-template-columns: 1fr; gap: 2px; }
+    .footer { left: 24px; right: 24px; bottom: 24px; }
+  }
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .document { width: auto; margin: 0; }
+    .page {
+      width: 210mm; height: 297mm; min-height: 297mm;
+      margin: 0; box-shadow: none; overflow: hidden;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="document">
+
+<section class="page cover">
+  <div>
+    <div class="cover-mark"><span>◆</span> BYTEGUARDIAN</div>
+    <div class="cover-main">
+      <div class="eyebrow">University Placement Project Report</div>
+      <h1>Office Network<br>Monitoring and<br>Troubleshooting Dashboard</h1>
+      <div class="rule"></div>
+      <p class="subtitle">A Python and Flask-based prototype for checking network connectivity, measuring response times and reviewing monitoring records.</p>
+    </div>
+  </div>
+  <div class="meta">
+    <div class="meta-row"><strong>Project name</strong><span>ByteGuardian</span></div>
+    <div class="meta-row"><strong>Project type</strong><span>Office network monitoring and troubleshooting</span></div>
+    <div class="meta-row"><strong>Technology stack</strong><span>Python, Flask, HTML, CSS and SQLite</span></div>
+    <div class="meta-row"><strong>Report status</strong><span>Based on the latest recorded development checkpoint</span></div>
+  </div>
+  <div class="footer"><span>ByteGuardian | University Placement Project Report</span><span>01</span></div>
+</section>
+
+<section class="page">
+  <div class="section-no">PROJECT OVERVIEW</div>
+  <h2>1. Project Introduction</h2>
+  <p>ByteGuardian is a network monitoring and troubleshooting dashboard developed to monitor network connectivity, measure response times and identify potential connectivity issues.</p>
+  <p>The application provides a centralised dashboard where users can check the availability of selected network endpoints and review previous monitoring records. It uses Python and Flask for its application logic and presents monitoring information through a dark-themed web interface.</p>
+
+  <h2 style="margin-top:30px">2. Project Objectives</h2>
+  <ul>
+    <li>Monitor connectivity to selected network endpoints.</li>
+    <li>Check whether monitored services are online or offline.</li>
+    <li>Measure and display response times in milliseconds.</li>
+    <li>Classify network conditions using health indicators.</li>
+    <li>Display alerts when connectivity problems are detected.</li>
+    <li>Provide basic troubleshooting information.</li>
+    <li>Maintain monitoring records for later review.</li>
+  </ul>
+
+  <h2 style="margin-top:26px">3. Technologies and Tools</h2>
+  <div class="tech-grid">
+    <div class="tech"><strong>Python 3.14.7</strong><span class="small">Application logic and monitoring operations.</span></div>
+    <div class="tech"><strong>Flask 3.1.3</strong><span class="small">Web application framework and route handling.</span></div>
+    <div class="tech"><strong>HTML and CSS</strong><span class="small">Page structure, styling and visual presentation.</span></div>
+    <div class="tech"><strong>SQLite</strong><span class="small">Storage of monitoring records.</span></div>
+    <div class="tech"><strong>TCP connectivity checks</strong><span class="small">Testing reachability of configured network services.</span></div>
+  </div>
+  <div class="footer"><span>ByteGuardian | University Placement Project Report</span><span>02</span></div>
+</section>
+
+<section class="page">
+  <div class="section-no">SYSTEM FEATURES</div>
+  <h2>4. Main System Features</h2>
+  <div class="endpoint"><strong>Network monitoring</strong><p class="small">The current configuration checks Local Host (<code>127.0.0.1:5000</code>), Google DNS (<code>8.8.8.8:53</code>) and Cloudflare DNS (<code>1.1.1.1:53</code>).</p></div>
+  <div class="endpoint"><strong>Response-time measurement</strong><p class="small">The application measures the time taken for connectivity checks and displays the result in milliseconds.</p></div>
+  <div class="endpoint"><strong>Online/offline status</strong><p class="small">Each monitored endpoint is shown as reachable or unavailable based on the check result.</p></div>
+  <div class="endpoint"><strong>Network health indicators</strong><p class="small">The dashboard uses Good, Moderate, Slow and Offline categories to summarise connection conditions.</p></div>
+  <div class="endpoint"><strong>Alerts and troubleshooting</strong><p class="small">The interface displays alerts and basic troubleshooting guidance when a connectivity problem is identified.</p></div>
+  <div class="endpoint"><strong>Monitoring history</strong><p class="small">Recorded monitoring results can be reviewed on a separate Monitoring History page.</p></div>
+  <div class="endpoint"><strong>Automatic refresh</strong><p class="small">The browser dashboard refreshes at a 10-second interval to show updated monitoring information.</p></div>
+
+  <h2 style="margin-top:28px">5. Dashboard and Application Structure</h2>
+  <p>The application is built with Flask and uses HTML templates and CSS for its interface. The main dashboard presents endpoint status, response-time information, health indicators, alerts and troubleshooting information.</p>
+  <p>The dashboard also displays summary information, including the total number of monitoring records and the latest record. A separate Monitoring History page presents previously stored monitoring data.</p>
+  <div class="callout"><strong>Project structure</strong><br><code>byteguardian/</code> contains the main <code>app.py</code> application file, a <code>templates/</code> folder for HTML pages and a Python virtual environment.</div>
+  <div class="footer"><span>ByteGuardian | University Placement Project Report</span><span>03</span></div>
+</section>
+
+<section class="page">
+  <div class="section-no">IMPLEMENTATION AND TESTING</div>
+  <h2>6. Testing and Implementation</h2>
+  <p>The application was run locally using the Flask development server. Testing focused on whether the dashboard loaded correctly, whether configured endpoints could be checked, and whether monitoring information was displayed and stored.</p>
+  <p>Areas exercised during development included:</p>
+  <ul>
+    <li>Localhost connectivity, Google DNS and Cloudflare DNS checks.</li>
+    <li>Response-time display and online/offline indicators.</li>
+    <li>Network health classifications and dashboard refresh.</li>
+    <li>Monitoring record storage and the total-records/latest-record summaries.</li>
+    <li>The separate Monitoring History page.</li>
+  </ul>
+  <div class="callout">At the last recorded development checkpoint, the dashboard loaded locally and the monitoring history and record information were visible. These observations describe development testing; they should not be interpreted as evidence of production readiness or comprehensive network testing.</div>
+
+  <h2 style="margin-top:28px">7. Development Environment</h2>
+  <ul>
+    <li><strong>Operating environment:</strong> Local development machine.</li>
+    <li><strong>Python version:</strong> 3.14.7.</li>
+    <li><strong>Flask version:</strong> 3.1.3.</li>
+    <li><strong>Project directory:</strong> <code>Desktop/byteguardian</code>.</li>
+    <li><strong>Main application file:</strong> <code>app.py</code>.</li>
+    <li><strong>Local application address:</strong> <code>http://127.0.0.1:5000</code>.</li>
+  </ul>
+  <div class="footer"><span>ByteGuardian | University Placement Project Report</span><span>04</span></div>
+</section>
+
+<section class="page">
+  <div class="section-no">PROJECT STATUS AND NEXT STEPS</div>
+  <h2>8. Current Project Status</h2>
+  <p>The saved development checkpoint records a working local prototype with a dark-themed dashboard, TCP connectivity checks for the configured endpoints, response-time measurements, online/offline status, health indicators, alerts, troubleshooting information, automatic refresh, monitoring records and a Monitoring History page.</p>
+  <p><span class="status">Functional local prototype</span></p>
+  <p>The project has reached a functional local development stage. Wider network deployment, additional testing and further hardening have not been confirmed as completed.</p>
+
+  <h2 style="margin-top:30px">9. Future Improvements</h2>
+  <ul>
+    <li>Add support for more network devices and endpoints.</li>
+    <li>Introduce user authentication and role-based access.</li>
+    <li>Improve alert delivery and notification options.</li>
+    <li>Add charts for response-time trends and network availability.</li>
+    <li>Expand troubleshooting guidance and diagnostic tools.</li>
+    <li>Improve historical data filtering and reporting.</li>
+    <li>Review security, error handling and reliability before deployment.</li>
+    <li>Evaluate deployment on an office network in a controlled environment.</li>
+  </ul>
+
+  <h2 style="margin-top:26px">10. Conclusion</h2>
+  <p>ByteGuardian is a Python Flask-based network monitoring and troubleshooting prototype developed as part of the university placement work. It demonstrates the use of Python, web development, TCP connectivity checks and database-backed monitoring records.</p>
+  <p>The current implementation provides a local dashboard for checking selected network endpoints, viewing response times and reviewing monitoring history. Further work can extend its coverage, improve diagnostics and prepare it for a carefully tested deployment.</p>
+
+  <div class="footer"><span>ByteGuardian | University Placement Project Report</span><span>05</span></div>
+</section>
+
+</main>
+</body>
+</html>
